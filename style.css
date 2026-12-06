@@ -1,0 +1,318 @@
+
+/* 整个网页的基础设置 */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* 网站顶部 */
+header {
+    background-color: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+/* 网站主要内容 */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* 每个内容区域 */
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 每个区域的标题 */
+h2 {
+    color: #2563eb;
+    margin-top: 0;
+}
+
+/* 财务概览中的数据卡片 */
+section:first-child div {
+    background-color: #f4f6f9;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+/* 表单中的文字 */
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* 输入框和下拉菜单 */
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+/* 添加记录按钮 */
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* 鼠标放到按钮上时的效果 */
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 600px) {
+    main {
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+/* 财务概览卡片布局 */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* 每个数据卡片 */
+.summary-card {
+    padding: 20px;
+    border-radius: 12px;
+    margin: 0;
+}
+
+/* 收入卡片：绿色 */
+.income-card {
+    background-color: #e8f5e9;
+    color: #166534;
+}
+
+/* 支出卡片：红色 */
+.expense-card {
+    background-color: #fdecec;
+    color: #b91c1c;
+}
+
+/* 余额卡片：蓝色 */
+.balance-card {
+    background-color: #eaf1ff;
+    color: #1d4ed8;
+}
+
+/* 卡片金额 */
+.summary-card p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+/* 手机屏幕：改为上下排列 */
+@media (max-width: 600px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* 账单记录卡片 */
+#transaction-list > div {
+    background-color: #f8fafc;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+/* 账单文字 */
+#transaction-list p {
+    margin: 6px 0;
+}
+
+/* 账单中的删除按钮 */
+#transaction-list button {
+    width: auto;
+    padding: 8px 18px;
+    margin-top: 8px;
+    background-color: #ef4444;
+}
+/* 输入框获得焦点时的效果 */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* 输入框之间的间距 */
+#transaction-form input,
+#transaction-form select {
+    margin-bottom: 5px;
+    transition: border-color 0.2s;
+}
+
+/* 添加记录按钮 */
+#transaction-form button {
+    background-color: #2563eb;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+/* 鼠标放到添加按钮上 */
+#transaction-form button:hover {
+    background-color: #1d4ed8;
+}
+/* 手机端页面优化 */
+@media (max-width: 600px) {
+
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    main {
+        margin: 18px auto;
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card p {
+        font-size: 22px;
+    }
+
+    #transaction-list button {
+        width: 100%;
+    }
+
+}
+
+
+/* 修改账单弹出窗口 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* 弹出窗口主体 */
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 14px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* 窗口标题 */
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 输入框和选择框 */
+.modal-content label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+/* 底部按钮 */
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#save-edit-button {
+    background: #2563eb;
+    color: white;
+}
+
+#close-edit-button {
+    background: #e5e7eb;
+    color: #333;
+}
+
+/* 删除确认按钮 */
+#confirm-delete-button {
+    background: #dc2626;
+    color: white;
+}
+
+/* 删除确认按钮鼠标悬停 */
+#confirm-delete-button:hover {
+    background: #b91c1c;
+}
+
+/* 取消删除按钮 */
+#cancel-delete-button {
+    background: #e5e7eb;
+    color: #333;
+}

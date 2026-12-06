@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Ledger - 个人记账管理</title>
+
+    <!-- 连接 CSS 样式文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 网站顶部 -->
+    <header>
+        <h1>Smart Ledger</h1>
+        <p>个人财务管理中心</p >
+    </header>
+
+    <!-- 网站主要内容 -->
+    <main>
+
+      <!-- 财务数据概览 -->
+<section>
+    <h2 id="summary-title">财务概览</h2>
+
+    <!-- 月份选择 -->
+<div class="month-selector">
+    <label for="month-filter">选择月份</label>
+    <input type="month" id="month-filter">
+</div>
+
+    <div class="summary-cards">
+
+        <div class="summary-card income-card">
+            <h3>本月收入</h3>
+            <p id="total-income">₩0</p >
+        </div>
+
+        <div class="summary-card expense-card">
+            <h3>本月支出</h3>
+            <p id="total-expense">₩0</p >
+        </div>
+
+        <div class="summary-card balance-card">
+            <h3>当前余额</h3>
+            <p id="total-balance">₩0</p >
+        </div>
+
+    </div>
+</section>
+
+        <!-- 新增记账 -->
+        <section>
+            <h2>新增记账</h2>
+
+            <form id="transaction-form">
+
+                <label for="type">收支类型</label>
+                <select id="type">
+                    <option value="expense">支出</option>
+                    <option value="income">收入</option>
+                </select>
+
+                <label for="amount">金额</label>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="请输入金额"
+                    min="1"
+                    required
+                >
+
+                <label for="category">分类</label>
+                <select id="category">
+                    <option value="餐饮">餐饮</option>
+                    <option value="交通">交通</option>
+                    <option value="购物">购物</option>
+                    <option value="生活">生活</option>
+                    <option value="娱乐">娱乐</option>
+                    <option value="工资">工资</option>
+                    <option value="其他">其他</option>
+                </select>
+
+                <label for="date">日期</label>
+                <input type="date" id="date" required>
+
+                <label for="note">备注</label>
+                <input
+                    type="text"
+                    id="note"
+                    placeholder="例如：今天吃午饭"
+                >
+
+                <button type="submit" id="submit-button">添加记录</button>
+                <button type="button" id="cancel-edit-button" style="display: none;">
+    取消修改
+</button>
+
+            </form>
+        </section>
+
+        <!-- 账单记录 -->
+         <button type="button" id="export-button">导出账单</button>
+         <label for="import-file">导入账单：</label>
+<input
+    type="file"
+    id="import-file"
+    accept=".csv,text/csv"
+>
+        <section>
+            <h2>最近交易记录</h2>
+
+            <div class="search-box">
+                <div class="filter-box">
+    <label for="type-filter">账单类型：</label>
+    <select id="type-filter">
+        <option value="all">全部账单</option>
+        <option value="income">只看收入</option>
+        <option value="expense">只看支出</option>
+    </select>
+</div>
+    <input
+        type="text"
+        id="transaction-search"
+        placeholder="搜索分类或备注..."
+    >
+</div>
+
+            <div id="transaction-list">
+                <p>暂时还没有记账记录。</p >
+            </div>
+        </section>
+
+        <!-- 消费分类统计 -->
+<section>
+    <h2>消费分类统计</h2>
+
+    <div style="max-width: 450px; margin: 0 auto;">
+        <canvas id="expense-chart"></canvas>
+        <p id="no-expense-message" style="display: none; text-align: center;">
+    本月暂无消费数据
+</p >
+    </div>
+</section>
+
+    </main>
+
+<!-- 引入 Chart.js 图表工具 -->
+<!-- 引入 Chart.js -->
+ 
+<!-- 修改账单弹出窗口 -->
+<div id="edit-modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>修改账单</h2>
+
+        <label>收支类型</label>
+        <select id="edit-type">
+            <option value="income">收入</option>
+            <option value="expense">支出</option>
+        </select>
+
+        <label>金额</label>
+        <input type="number" id="edit-amount" min="0.01" step="0.01">
+
+        <label>分类</label>
+        <input type="text" id="edit-category">
+
+        <label>日期</label>
+        <input type="date" id="edit-date">
+
+        <label>备注</label>
+        <input type="text" id="edit-note">
+
+        <div class="modal-buttons">
+            <button type="button" id="save-edit-button">保存修改</button>
+            <button type="button" id="close-edit-button">取消</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- 删除账单确认窗口 -->
+<div id="delete-modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>确认删除账单？</h2>
+
+        <p>确定要删除这笔账单吗？删除后将无法恢复。</p >
+
+        <div class="modal-buttons">
+
+            <button type="button" id="confirm-delete-button">
+                确定删除
+            </button>
+
+            <button type="button" id="cancel-delete-button">
+                取消
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- 引入百分比标签插件 -->
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+<!-- 连接自己的 JavaScript 文件 -->
+<script src="script.js"></script>
+
+</body>
+</html>
